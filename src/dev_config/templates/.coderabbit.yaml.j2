@@ -12,10 +12,6 @@ reviews:
   profile: "{{ review_profile | default('assertive') }}"
   request_changes_workflow: {{ request_changes_workflow | default(false) | tojson }}
   high_level_summary: {{ high_level_summary | default(true) | tojson }}
-  path_filters:
-    {% for filter in path_filters | default(['!dist/**', '!node_modules/**', 'src/**']) %}
-    - "{{ filter }}"
-    {% endfor %}
 
   auto_review_all_branches: {{ auto_review_all_branches | default(false) | tojson }}
 {#
