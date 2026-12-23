@@ -13,11 +13,11 @@ reviews:
   request_changes_workflow: {{ request_changes_workflow | default(false) | tojson }}
   high_level_summary: {{ high_level_summary | default(true) | tojson }}
 
-  auto_review_all_branches: {{ auto_review_all_branches | default(false) | tojson }}
+  auto_review:
+    enabled: true
+    base_branches:
+      - ".*"
 {#
   instructions: |
     {{ review_instructions | default('When reviewing docstrings, strictly adhere to the guidelines, voice,\nand formatting rules outlined in skills_docs.md. Do not flag patterns\nthat are permitted by that document.') | indent(4) }}
 #}
-
-chat:
-  enabled: {{ chat_enabled | default(true) | tojson }}
